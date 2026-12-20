@@ -1,0 +1,2 @@
+minimumReleaseAgeExclude:
+  - '@pedromagalhaes/nau-lib-core@0.1.0'

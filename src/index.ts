@@ -1,0 +1,6 @@
+export { default as BaseButton } from './components/BaseButton.vue'
+export { default as CountdownTimer } from './components/CountdownTimer.vue'
+export { default as RevealOnScroll } from './components/RevealOnScroll.vue'
+export { default as SectionHeading } from './components/SectionHeading.vue'
+export { default as ThemeSwitcher } from './components/ThemeSwitcher.vue'
+export type { CountdownLabels, ThemeSwitcherLabels } from './components/labels.js'
