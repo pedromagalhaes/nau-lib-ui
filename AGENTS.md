@@ -2,6 +2,8 @@
 
 A Vue 3 component library and design system: tokens, base CSS and generic components. Published to npm as `@pedromagalhaes/nau-lib-ui`.
 
+During local development, also read the shared workspace rules in `../AGENTS.md` when present.
+
 ## Rules
 
 - Generic components only. Anything specific to one site belongs in that app.
@@ -13,4 +15,5 @@ A Vue 3 component library and design system: tokens, base CSS and generic compon
 
 ## Checks
 
-`pnpm lint`, `pnpm format:check`, `pnpm type-check`, `pnpm test`, `pnpm build && pnpm verify:dist`.
+Run these commands separately: `pnpm lint`, `pnpm format:check`, `pnpm type-check`,
+`pnpm test`, `pnpm build`, `pnpm verify:dist`.
