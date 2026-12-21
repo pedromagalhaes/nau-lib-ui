@@ -31,6 +31,31 @@ function extractBlock(css: string, marker: string): string {
   return ''
 }
 
+function hexValue(block: string, token: string): string {
+  const match = new RegExp(`${token}\\s*:\\s*(#[0-9a-fA-F]{6})\\s*;`).exec(block)
+  if (!match?.[1]) throw new Error(`${token} is not a #rrggbb value`)
+  return match[1]
+}
+
+function luminance(hex: string): number {
+  const [r, g, b] = [1, 3, 5].map((i) => {
+    const c = parseInt(hex.slice(i, i + 2), 16) / 255
+    return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4
+  }) as [number, number, number]
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b
+}
+
+function contrast(a: string, b: string): number {
+  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x) as [number, number]
+  return (hi + 0.05) / (lo + 0.05)
+}
+
+const colourBlocks = {
+  'dark selector': extractBlock(tokensCss, ":root,\n:root[data-theme='dark']"),
+  'light selector': extractBlock(tokensCss, ":root[data-theme='light']"),
+  'system light media': extractBlock(tokensCss, '@media (prefers-color-scheme: light)'),
+}
+
 describe('theme tokens', () => {
   it('every custom property used is defined', () => {
     const files = [...collectVueFiles(srcDir), baseCssPath]
@@ -61,6 +86,28 @@ describe('theme tokens', () => {
         expect(defined).toBe(true)
       }
     }
+  })
+
+  it.each(Object.entries(colourBlocks))('%s has no glow', (_name, block) => {
+    expect(block).toMatch(/--shadow-glow:\s*none\s*;/)
+    expect(block).toMatch(/--glow-opacity:\s*0\s*;/)
+  })
+
+  it.each(Object.entries(colourBlocks))('%s meets WCAG AA contrast', (_name, block) => {
+    const pairs: [string, string][] = [
+      ['--color-text', '--color-bg'],
+      ['--color-text-muted', '--color-bg'],
+      ['--color-accent', '--color-bg'],
+      ['--color-on-accent', '--color-accent'],
+    ]
+    for (const [fg, bg] of pairs) {
+      const ratio = contrast(hexValue(block, fg), hexValue(block, bg))
+      expect(ratio, `${fg} on ${bg}`).toBeGreaterThanOrEqual(4.5)
+    }
+  })
+
+  it('defines a monospace font', () => {
+    expect(tokensCss).toMatch(/--font-mono\s*:/)
   })
 
   it('base.css imports tokens.css', () => {
