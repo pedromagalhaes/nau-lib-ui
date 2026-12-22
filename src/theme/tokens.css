@@ -58,6 +58,15 @@
   --color-accent-wash: rgb(68 147 248 / 0.15);
   --color-error: #f85149;
   --color-success: #3fb950;
+  --color-attention: #d29922;
+  --color-severe: #db6d28;
+  --color-danger: #f85149;
+  --color-neutral: #9198a1;
+  --color-success-subtle: rgb(46 160 67 / 0.15);
+  --color-attention-subtle: rgb(187 128 9 / 0.15);
+  --color-severe-subtle: rgb(219 109 40 / 0.1);
+  --color-danger-subtle: rgb(248 81 73 / 0.1);
+  --color-neutral-subtle: rgb(145 152 161 / 0.15);
   --shadow-glow: none;
 }
 
@@ -82,6 +91,15 @@
   --color-accent-wash: rgb(9 105 218 / 0.08);
   --color-error: #d1242f;
   --color-success: #1a7f37;
+  --color-attention: #9a6700;
+  --color-severe: #bc4c00;
+  --color-danger: #d1242f;
+  --color-neutral: #59636e;
+  --color-success-subtle: #dafbe1;
+  --color-attention-subtle: #fff8c5;
+  --color-severe-subtle: #fff1e5;
+  --color-danger-subtle: #ffebe9;
+  --color-neutral-subtle: #f6f8fa;
   --shadow-glow: none;
 }
 
@@ -108,6 +126,15 @@
     --color-accent-wash: rgb(9 105 218 / 0.08);
     --color-error: #d1242f;
     --color-success: #1a7f37;
+    --color-attention: #9a6700;
+    --color-severe: #bc4c00;
+    --color-danger: #d1242f;
+    --color-neutral: #59636e;
+    --color-success-subtle: #dafbe1;
+    --color-attention-subtle: #fff8c5;
+    --color-severe-subtle: #fff1e5;
+    --color-danger-subtle: #ffebe9;
+    --color-neutral-subtle: #f6f8fa;
     --shadow-glow: none;
   }
 }
