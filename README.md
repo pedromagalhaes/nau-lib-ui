@@ -30,14 +30,16 @@ arrival animation. Set the delay with `--arrival`. Reduced motion disables the h
 
 ## Role in NAU
 
-For clipped countdown labels, check `CountdownTimer` here. The calculation
-lives in [nau-lib-core](https://github.com/pedromagalhaes/nau-lib-core).
-The application supplies the deadline and translated labels.
+[nau-web](https://github.com/pedromagalhaes/nau-web) supplies translated text,
+artwork and delivery-specific state. For example, `DataTable` displays sort
+controls and emits a column key. The application chooses the records and
+sort order. [Core](https://github.com/pedromagalhaes/nau-lib-core) supplies
+shared logic.
 
-[nau-web](https://github.com/pedromagalhaes/nau-web) consumes the package through its public entry points.
-The sandbox can read a fictional Jira request that selects `nau-lib-ui`.
-Changes here still go through maintainer PRs. The [delivery roadmap](https://github.com/pedromagalhaes/ai-delivery-sandbox/blob/main/docs/proposal.md#implementation-order)
-introduces explicit targets first and AI-assisted selection for **Not sure** later.
+The [sandbox](https://github.com/pedromagalhaes/ai-delivery-sandbox) can
+check this repository as an explicit Jira target. A real Jira delivery to
+this library and a separate website upgrade remain on the
+[roadmap](https://github.com/pedromagalhaes/ai-delivery-sandbox/blob/main/docs/proposal.md#implementation-order).
 
 ## Install
 
@@ -80,6 +82,17 @@ pnpm test
 pnpm build
 pnpm verify:dist
 ```
+
+## Review and merge
+
+Every change to `main` requires a pull request and passing CI. The
+[owner check](.github/workflows/owner-review.yml) runs after PR checks and
+review events. For changes from a contributor or the delivery App, the
+repository owner must approve the latest commit. New commits require fresh
+approval. Owner-authored changes still need passing checks.
+
+Only administrators can merge through a PR. The owner is the sole
+administrator. Revisit this restriction before adding another administrator.
 
 ## Releasing
 
