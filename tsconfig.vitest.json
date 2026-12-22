@@ -1,6 +1,6 @@
 {
   "extends": ["./tsconfig.lib.json", "./tsconfig.node.json"],
-  "include": ["src/**/__tests__/*"],
+  "include": ["examples/**/*", "src/**/__tests__/*"],
   "exclude": [],
   "compilerOptions": {
     "types": ["node", "vitest/jsdom"],
