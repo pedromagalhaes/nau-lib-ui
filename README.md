@@ -37,8 +37,9 @@ sort order. [Core](https://github.com/pedromagalhaes/nau-lib-core) supplies
 shared logic.
 
 The [sandbox](https://github.com/pedromagalhaes/ai-delivery-sandbox) can
-check this repository as an explicit Jira target. A real Jira delivery to
-this library and a separate website upgrade remain on the
+check this repository as an explicit Jira target. The website already uses
+[version 0.4.0](https://www.npmjs.com/package/@pedromagalhaes/nau-lib-ui/v/0.4.0).
+A complete Jira delivery to this library remains on the
 [roadmap](https://github.com/pedromagalhaes/ai-delivery-sandbox/blob/main/docs/proposal.md#implementation-order).
 
 ## Install
