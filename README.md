@@ -1,8 +1,32 @@
 # nau-lib-ui
 
 Design tokens, base styles and reusable Vue 3 components for NAU.
-The [public API](src/index.ts) exports `BaseButton`, `CountdownTimer`,
-`RevealOnScroll`, `SectionHeading` and `ThemeSwitcher`.
+The [public API](src/index.ts) exposes the components and their shared types.
+
+## Component gallery
+
+After installing dependencies, run `pnpm exec vite --host 127.0.0.1 --port 5187`
+and open [the gallery](http://127.0.0.1:5187/examples/). Try the theme switcher,
+timeline, filters and sortable table. The [examples](examples/ComponentGallery.vue)
+use source components and stay outside the published package.
+
+| Component | How to use it |
+|---|---|
+| `BaseButton` | Select primary or ghost, use `compact` for smaller actions and supply `href` for links. |
+| `BaseIcon` | Provide a name and decorative SVG paths through the default slot. |
+| `BaseDisclosure` | Set a title, optional description and initial open state. Supply an icon and body through slots. |
+| `StepTimeline` | Give each timeline a unique topic, a label, a replay label and steps with title, text, SVG path and optional phase. |
+| `ReplayButton` | Place inside a positioned container and handle clicks to restart motion. Supply an accessible label. |
+| `InfoStrip` | Supply an icon and explanatory content through slots. |
+| `StatusLabel`, `StatCard` | Choose a `StatusTone`. Supply text for a label or a label and formatted value for a card. |
+| `FilterField` | Wrap an input or select with its visible label. |
+| `SegmentedControl` | Bind a string with `v-model` and provide labelled options. |
+| `DataTable` | Provide a caption, columns, labels and sort state. Handle `sort` in the parent and slot in table rows. |
+| `ThemeSwitcher`, `CountdownTimer` | Pass translated labels for the theme options or time units. |
+| `SectionHeading`, `RevealOnScroll` | Compose section headings and scroll reveals. |
+
+Use `.nau-diagram` for the dotted surface and `.nau-flow-highlight` for the
+arrival animation. Set the delay with `--arrival`. Reduced motion disables the highlight.
 
 ## Role in NAU
 
@@ -10,7 +34,7 @@ For clipped countdown labels, check `CountdownTimer` here. The calculation
 lives in [nau-lib-core](https://github.com/pedromagalhaes/nau-lib-core).
 The application supplies the deadline and translated labels.
 
-[nau-web](https://github.com/pedromagalhaes/nau-web) uses the published package.
+[nau-web](https://github.com/pedromagalhaes/nau-web) consumes the package through its public entry points.
 The sandbox can read a fictional Jira request that selects `nau-lib-ui`.
 Changes here still go through maintainer PRs. The [delivery roadmap](https://github.com/pedromagalhaes/ai-delivery-sandbox/blob/main/docs/proposal.md#implementation-order)
 introduces explicit targets first and AI-assisted selection for **Not sure** later.

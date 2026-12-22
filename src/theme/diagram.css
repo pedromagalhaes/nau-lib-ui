@@ -1,0 +1,17 @@
+.nau-diagram {
+  background:
+    radial-gradient(var(--color-border) 0.8px, transparent 1px) center / var(--space-4)
+      var(--space-4),
+    linear-gradient(120deg, var(--diagram-surface, var(--color-bg)), var(--color-accent-wash));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .nau-flow-highlight {
+    animation: nau-flow-highlight 700ms var(--arrival, 0s);
+  }
+  @keyframes nau-flow-highlight {
+    50% {
+      border-color: var(--color-accent);
+      box-shadow: 0 0 0 var(--space-2) var(--color-accent-wash);
+    }
+  }
+}

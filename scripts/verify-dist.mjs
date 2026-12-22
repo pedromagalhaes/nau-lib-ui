@@ -4,7 +4,25 @@ import { join } from 'node:path'
 
 const CORE = '@pedromagalhaes/nau-lib-core'
 // Selectors that must reach dist/components.css, one per exported styled component.
-const REQUIRED_SELECTORS = ['.btn', '.section-heading', '.theme__option', '.countdown']
+const REQUIRED_SELECTORS = [
+  '.btn',
+  '.section-heading',
+  '.theme__option',
+  '.countdown',
+  '.icon',
+  '.stat-card',
+  '.status-label',
+  '.topic-heading',
+  '.field',
+  '.data-table',
+  '.segments',
+  '.timeline',
+  '.rule',
+  '.replay',
+  '.nau-diagram',
+  '.nau-flow-highlight',
+  '.btn--compact',
+]
 const REQUIRED_CSS = ['tokens.css', 'base.css']
 
 const indexPath = process.argv[2] ?? 'dist/index.js'
