@@ -31,24 +31,52 @@ function extractBlock(css: string, marker: string): string {
   return ''
 }
 
-function hexValue(block: string, token: string): string {
-  const match = new RegExp(`${token}\\s*:\\s*(#[0-9a-fA-F]{6})\\s*;`).exec(block)
-  if (!match?.[1]) throw new Error(`${token} is not a #rrggbb value`)
-  return match[1]
+type Rgb = [number, number, number]
+
+function tokenValue(block: string, token: string): string {
+  const match = new RegExp(`${token}\\s*:\\s*([^;]+);`).exec(block)
+  if (!match?.[1]) throw new Error(`${token} is not defined`)
+  return match[1].trim()
 }
 
-function luminance(hex: string): number {
-  const [r, g, b] = [1, 3, 5].map((i) => {
-    const c = parseInt(hex.slice(i, i + 2), 16) / 255
+function hexValue(block: string, token: string): string {
+  const value = tokenValue(block, token)
+  if (!/^#[0-9a-fA-F]{6}$/.test(value)) throw new Error(`${token} is not a #rrggbb value`)
+  return value
+}
+
+function hexToRgb(hex: string): Rgb {
+  return [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)) as Rgb
+}
+
+// Resolves a #rrggbb or rgb(r g b / a) token to an opaque colour, blending over `under`.
+function solidColour(block: string, token: string, under: Rgb): Rgb {
+  const value = tokenValue(block, token)
+  if (value.startsWith('#')) return hexToRgb(hexValue(block, token))
+  const match = /^rgb\(\s*(\d+)\s+(\d+)\s+(\d+)\s*\/\s*([\d.]+)\s*\)$/.exec(value)
+  if (!match) throw new Error(`${token} is neither #rrggbb nor rgb(r g b / a)`)
+  const [r, g, b, a] = match.slice(1).map(Number) as [number, number, number, number]
+  return [r, g, b].map((c, i) => c * a + under[i]! * (1 - a)) as Rgb
+}
+
+function luminance(colour: Rgb): number {
+  const [r, g, b] = colour.map((channel) => {
+    const c = channel / 255
     return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4
-  }) as [number, number, number]
+  }) as Rgb
   return 0.2126 * r + 0.7152 * g + 0.0722 * b
 }
 
-function contrast(a: string, b: string): number {
-  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x) as [number, number]
+function contrast(a: string | Rgb, b: string | Rgb): number {
+  const toRgb = (c: string | Rgb) => (typeof c === 'string' ? hexToRgb(c) : c)
+  const [hi, lo] = [luminance(toRgb(a)), luminance(toRgb(b))].sort((x, y) => y - x) as [
+    number,
+    number,
+  ]
   return (hi + 0.05) / (lo + 0.05)
 }
+
+const statuses = ['success', 'attention', 'severe', 'danger', 'neutral']
 
 const colourBlocks = {
   'dark selector': extractBlock(tokensCss, ":root,\n:root[data-theme='dark']"),
@@ -105,6 +133,36 @@ describe('theme tokens', () => {
       expect(ratio, `${fg} on ${bg}`).toBeGreaterThanOrEqual(4.5)
     }
   })
+
+  it.each(Object.entries(colourBlocks))(
+    '%s status colours meet WCAG AA contrast',
+    (_name, block) => {
+      const surfaces = ['--color-bg', '--color-surface'].map(
+        (token) => [token, hexToRgb(hexValue(block, token))] as const,
+      )
+      for (const status of statuses) {
+        const fg = hexValue(block, `--color-${status}`)
+        for (const [surface, surfaceRgb] of surfaces) {
+          expect(
+            contrast(fg, surfaceRgb),
+            `--color-${status} on ${surface}`,
+          ).toBeGreaterThanOrEqual(4.5)
+          const subtle = solidColour(block, `--color-${status}-subtle`, surfaceRgb)
+          expect(
+            contrast(fg, subtle),
+            `--color-${status} on --color-${status}-subtle over ${surface}`,
+          ).toBeGreaterThanOrEqual(4.5)
+        }
+      }
+    },
+  )
+
+  it.each(Object.entries(colourBlocks))(
+    '%s keeps --color-danger equal to --color-error',
+    (_name, block) => {
+      expect(hexValue(block, '--color-danger')).toBe(hexValue(block, '--color-error'))
+    },
+  )
 
   it('defines a monospace font', () => {
     expect(tokensCss).toMatch(/--font-mono\s*:/)
